@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Meetup Clone</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Header / Nav (sticky) -->
+  <header class="site-header">
+    <div class="header-left">
+      <div class="logo" id="logoBtn" title="Click to view user details">
+        <img src="assets/logo.jpg" alt="Logo" />
+        <span class="brand">Meetup Clone</span>
+      </div>
+
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search events, hosts, locations..." />
+        <button id="searchBtn" aria-label="Search">🔎</button>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="categories" id="categoryBar" role="toolbar" aria-label="Categories"></div>
+
+      <nav class="nav-actions">
+        <button id="loginBtn" class="nav-btn">Login</button>
+        <button id="signupBtn" class="nav-btn">Signup</button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="hero" style="background-image: url('assets/stock/stock1.jpg')">
+    <div class="hero-inner">
+      <h1>🌟 Welcome to Meetup Clone 🌟</h1>
+      <p>Find, join and enjoy the best events around you.</p>
+      <div class="hero-ctas">
+        <button class="cta" onclick="openEventById(1)">🔥 Join Featured Meetup</button>
+        <button class="cta ghost" onclick="scrollToEvents()">See Upcoming Events</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main content area -->
+  <main class="main-grid">
+    <!-- Events -->
+    <section class="events" id="eventsSection" aria-labelledby="eventsHeading">
+      <h2 id="eventsHeading">🎉 Upcoming Events 🎉</h2>
+      <div id="eventsContainer" class="event-grid" role="list"></div>
+      <div id="loader" class="loader">Loading more events…</div>
+    </section>
+
+    <!-- Sidebar -->
+    <aside class="sidebar" aria-labelledby="userHeading">
+      <h3 id="userHeading">👤 User Details</h3>
+      <div id="userInfo" class="user-info">
+        <p class="muted">Not logged in</p>
+      </div>
+
+      <h3>✅ Joined Events</h3>
+      <ul id="joinedEventsList" class="joined-list" aria-live="polite"></ul>
+
+      <hr/>
+
+      <h3>Quick Filters</h3>
+      <div class="quick-filters">
+        <button class="small" onclick="resetFilters()">Reset Filters</button>
+        <button class="small" onclick="openEventById(1)">Featured</button>
+      </div>
+    </aside>
+  </main>
+
+  <!-- Detail Modal (expanded) -->
+  <div id="detailModal" class="modal" aria-hidden="true">
+    <div class="modal-content detail-large">
+      <button class="close" id="detailClose">&times;</button>
+      <div class="detail-body">
+        <img id="detailImg" src="" alt="Event image">
+        <div class="detail-text">
+          <h3 id="detailTitle"></h3>
+          <p id="detailDesc"></p>
+          <p><strong>Date & Time:</strong> <span id="detailDateTime"></span></p>
+          <p><strong>Location:</strong> <span id="detailLocation"></span></p>
+          <p><strong>Host:</strong> <span id="detailHost"></span></p>
+          <p><strong>Participants:</strong> <span id="detailParticipants"></span></p>
+          <div class="modal-actions">
+            <button id="detailJoinBtn" class="cta">Join Event</button>
+            <button id="detailCloseBtn" class="cta ghost">Close</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Meeting View (fullscreen in-site) -->
+  <div id="meetingView" class="meeting-view" aria-hidden="true">
+    <div class="meeting-header">
+      <h2 id="meetingTitle">Meeting</h2>
+      <div>
+        <button class="small" id="leaveMeetingBtn">Leave</button>
+      </div>
+    </div>
+
+    <div class="meeting-grid">
+      <div class="meeting-video">
+        <!-- placeholder: show event image or a fake video area -->
+        <img id="meetingImage" src="" alt="Meeting Visual" />
+        <div class="meeting-overlay">
+          <p id="meetingStatus">You are in the meeting</p>
+        </div>
+      </div>
+
+      <aside class="meeting-side">
+        <h4>Chat</h4>
+        <div id="chatBox" class="chat-box"></div>
+        <div class="chat-input">
+          <input id="chatInput" placeholder="Type message..." />
+          <button id="chatSend">Send</button>
+        </div>
+        <hr />
+        <h4>Participants</h4>
+        <ul id="meetingParticipants"></ul>
+      </aside>
+    </div>
+  </div>
+
+  <!-- Auth Modal -->
+  <div id="authModal" class="modal" aria-hidden="true">
+    <div class="modal-content small-modal">
+      <button class="close" id="authClose">&times;</button>
+      <h3 id="authTitle">Login</h3>
+      <form id="authForm">
+        <label>
+          Name
+          <input id="authName" name="name" required />
+        </label>
+        <label>
+          Email
+          <input id="authEmail" name="email" type="email" required />
+        </label>
+        <div class="auth-actions">
+          <button type="submit" class="cta">Submit</button>
+          <button type="button" class="cta ghost" id="switchAuth">Switch to Signup</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Floating Voice Assistant -->
+  <button id="voiceBtn" class="voice-btn" title="Voice Assistant (say: search, show category, open, join)">
+    <img id="voiceIcon" src="assets/icons/mic.png" alt="Voice" />
+  </button>
+
+  <script src="script.js"></script>
+</body>
+</html>
